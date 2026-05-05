@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker - カロリー計算・管理</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>Calorie Tracker</h1>
+            <p>1日の消費カロリーと摂取カロリーをスマートに管理</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- プロフィール設定セクション -->
+            <section class="glass-panel profile-section">
+                <h2>Profile</h2>
+                <form id="profile-form">
+                    <div class="input-group">
+                        <label for="gender">性別</label>
+                        <select id="gender" required>
+                            <option value="male">男性</option>
+                            <option value="female">女性</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="age">年齢</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="age" min="1" max="120" placeholder="25" required>
+                                <span>歳</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="height">身長</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="height" min="50" max="250" placeholder="170" required>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="weight">体重</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="weight" min="20" max="300" placeholder="65" required>
+                                <span>kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="activity">活動レベル</label>
+                        <select id="activity" required>
+                            <option value="1.2">レベル1: ほぼ運動しない (デスクワーク中心)</option>
+                            <option value="1.375">レベル2: 軽い運動 (週に1〜2回の軽い運動)</option>
+                            <option value="1.55">レベル3: 中程度の運動 (週に3〜5回の運動)</option>
+                            <option value="1.725">レベル4: 激しい運動 (週に6〜7回の激しい運動)</option>
+                            <option value="1.9">レベル5: 非常に激しい運動 (毎日の激しい運動や肉体労働)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">計算する</button>
+                </form>
+            </section>
+
+            <!-- カロリーサマリーセクション -->
+            <section class="glass-panel summary-section">
+                <h2>Today's Summary</h2>
+                <div class="calories-display">
+                    <div class="calorie-box burned">
+                        <span class="label">消費カロリー (Target)</span>
+                        <div class="value"><span id="burned-calories">0</span> kcal</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="calorie-box consumed">
+                        <span class="label">摂取カロリー (Intake)</span>
+                        <div class="value"><span id="intake-calories">0</span> kcal</div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="calorie-progress" class="progress-bar-fill"></div>
+                    </div>
+                    <p id="calorie-message" class="status-message">プロフィールを入力して計算を始めてください。</p>
+                </div>
+            </section>
+
+            <!-- 食事入力セクション -->
+            <section class="glass-panel food-section">
+                <h2>Food Log</h2>
+                <form id="food-form">
+                    <div class="input-row food-inputs">
+                        <div class="input-group flex-2">
+                            <label for="food-input">食べたもの</label>
+                            <!-- datalistを利用したオートコンプリート -->
+                            <input type="text" id="food-input" list="food-list" placeholder="例: おにぎり" required autocomplete="off">
+                            <datalist id="food-list">
+                                <!-- JavaScriptで動的に生成されます -->
+                            </datalist>
+                        </div>
+                        <div class="input-group flex-1">
+                            <label for="food-calories">カロリー</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="food-calories" min="0" placeholder="200" required>
+                                <span>kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-secondary">追加する</button>
+                </form>
+
+                <div class="food-list-container">
+                    <ul id="eaten-list" class="eaten-list">
+                        <!-- 食事リストがここに追加されます -->
+                        <li class="empty-state">まだ何も食べていません。</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
